@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Aurora Gaming'in Counter-Strike maçlarını abone olunabilir bir .ics takvimine dönüştürür.
+
+Kaynak: Liquipedia'nın yaklaşan/son maçlar sayfası (Liquipedia:Matches), resmi MediaWiki
+API'si üzerinden. HLTV otomatik erişimi engellediği için kullanılmıyor.
+
+Liquipedia sayfası yalnızca yaklaşan ve son birkaç günün maçlarını gösterir; bu yüzden
+biten maçlar docs/aurora.json dosyasında saklanır ve takvimde kalmaya devam eder.
+
+Kullanım:
+    python3 aurora_takvim.py      # docs/aurora.ics ve docs/aurora.json üretir
+
+Sadece Python standart kütüphanesi kullanılır.
+"""
+
+import gzip
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+TAKIM = "Aurora Gaming"
+KISA_AD = "Aurora"
+API = "https://liquipedia.net/counterstrike/api.php?action=parse&page=Liquipedia:Matches&prop=text&format=json"
+SITE = "https://liquipedia.net"
+# Liquipedia API kuralları: kimliği belli bir User-Agent ve gzip zorunlu.
+USER_AGENT = "aurora-takvim/1.0 (https://github.com/anlkurt/aurora-takvim)"
+HATIRLATMALAR = [("-PT1H", "1 saat"), ("-PT5M", "5 dakika")]
+SERI_SURESI = {"Bo1": 1, "Bo2": 2, "Bo3": 3, "Bo5": 5}  # saat
+KLASOR = Path(__file__).resolve().parent / "docs"
+ICS = KLASOR / "aurora.ics"
+ARSIV = KLASOR / "aurora.json"
+
+
+def getir(url, deneme=3):
+    for i in range(deneme):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                veri = r.read()
+                return gzip.decompress(veri) if r.headers.get("Content-Encoding") == "gzip" else veri
+        except Exception as e:
+            if i == deneme - 1:
+                raise RuntimeError("{} alınamadı: {}".format(url, e))
+            time.sleep(30)  # Liquipedia parse isteklerinde 30 sn aralık istiyor
+
+
+def temiz(metin):
+    return html.unescape(re.sub(r"<[^>]+>", "", metin)).strip()
+
+
+def rakip_adi(blok):
+    """Bir rakip bloğundan takım adını çıkarır (TBD / 'Group A 1st Place' gibi yer tutucular dahil)."""
+    m = re.search(r'<span class="name"[^>]*>(.*?)</span>', blok, re.S)
+    kisa = temiz(m.group(1)) if m else temiz(blok)
+    m = re.search(r'<a href="[^"]*" title="([^"]+)"', blok)
+    return (html.unescape(m.group(1)) if m else kisa) or "TBD"
+
+
+def maclari_ayikla(sayfa):
+    bloklar = re.split(r'(?=<div class="match-info">)', sayfa)[1:]
+    if not bloklar:
+        raise RuntimeError("Liquipedia sayfasında hiç maç bulunamadı; sayfa yapısı değişmiş olabilir")
+    maclar = []
+    for b in bloklar:
+        rakipler = re.split(r'<div class="match-info-header-opponent', b)[1:3]
+        if len(rakipler) != 2:
+            continue
+        rakipler[1] = rakipler[1].split('<div class="match-info-tournament')[0]
+        adlar = [rakip_adi(r) for r in rakipler]
+        if TAKIM not in adlar:
+            continue
+        ts = re.search(r'data-timestamp="(\d+)"', b)
+        if not ts:
+            continue
+        skorlar = re.findall(r'scoreholder-score(?: [^"]*)?">([^<]*)<', b)
+        seri = re.search(r'scoreholder-lower">\((Bo\d)\)', b)
+        turnuva = re.search(r'match-info-tournament-name.*?<a href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+        biz = adlar.index(TAKIM)
+        bitti = 'data-finished="finished"' in b
+        maclar.append({
+            "baslangic": int(ts.group(1)),
+            "rakip": adlar[1 - biz],
+            "skor": "{}-{}".format(skorlar[biz], skorlar[1 - biz]) if bitti and len(skorlar) == 2 else None,
+            "seri": seri.group(1) if seri else "",
+            "turnuva": temiz(turnuva.group(2)) if turnuva else "",
+            "link": SITE + html.unescape(turnuva.group(1)) if turnuva else "",
+            "bitti": bitti,
+        })
+    return maclar
+
+
+def mac_kimligi(m):
+    ham = "{}|{}|{}".format(m["baslangic"], m["rakip"], m["turnuva"])
+    return hashlib.sha1(ham.encode("utf-8")).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------- ICS
+
+def kacis(metin):
+    return metin.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def katla(satir):
+    b = satir.encode("utf-8")
+    parcalar = []
+    while len(b) > 75:
+        kes = 75 if not parcalar else 74
+        while (b[kes] & 0xC0) == 0x80:
+            kes -= 1
+        parcalar.append(b[:kes].decode("utf-8"))
+        b = b[kes:]
+    parcalar.append(b.decode("utf-8"))
+    return "\r\n ".join(parcalar)
+
+
+def ics_olustur(maclar):
+    simdi = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    s = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//aurora-takvim//TR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Aurora - CS2",
+        "X-WR-TIMEZONE:Europe/Istanbul",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
+        "X-PUBLISHED-TTL:PT1H",
+    ]
+    for m in maclar:
+        bas = datetime.fromtimestamp(m["baslangic"], timezone.utc)
+        bitis = bas + timedelta(hours=SERI_SURESI.get(m["seri"], 2))
+        if m["skor"]:
+            baslik = "{} {} {}".format(KISA_AD, m["skor"], m["rakip"])
+        else:
+            baslik = "{} vs {}".format(KISA_AD, m["rakip"])
+        aciklama = [x for x in (m["turnuva"], m["seri"], m["link"]) if x]
+        aciklama.append("Kaynak: Liquipedia (CC-BY-SA)")
+        s += [
+            "BEGIN:VEVENT",
+            "UID:{}@aurora-takvim".format(mac_kimligi(m)),
+            "DTSTAMP:" + simdi,
+            "DTSTART:" + bas.strftime("%Y%m%dT%H%M%SZ"),
+            "DTEND:" + bitis.strftime("%Y%m%dT%H%M%SZ"),
+            "SUMMARY:" + kacis(baslik),
+            "LOCATION:" + kacis(m["turnuva"]),
+            "DESCRIPTION:" + kacis("\n".join(aciklama)),
+        ]
+        if m["link"]:
+            s.append("URL:" + m["link"])
+        if not m["bitti"]:
+            for tetik, sure in HATIRLATMALAR:
+                s += [
+                    "BEGIN:VALARM",
+                    "ACTION:DISPLAY",
+                    "DESCRIPTION:" + kacis("{} {} sonra başlıyor".format(baslik, sure)),
+                    "TRIGGER:" + tetik,
+                    "END:VALARM",
+                ]
+        s.append("END:VEVENT")
+    s.append("END:VCALENDAR")
+    return "\r\n".join(katla(x) for x in s) + "\r\n"
+
+
+def main():
+    sayfa = json.loads(getir(API))["parse"]["text"]["*"]
+    guncel = maclari_ayikla(sayfa)
+
+    # Biten maçlar arşivde kalır; yaklaşan maçlar her seferinde sayfadan yeniden alınır
+    # (saat değişen veya rakibi belli olan maçlar böylece eskisinin yerine geçer).
+    arsiv = json.loads(ARSIV.read_text(encoding="utf-8")) if ARSIV.exists() else []
+    gecmis = {mac_kimligi(m): m for m in arsiv}
+    for m in guncel:
+        if m["bitti"]:
+            gecmis[mac_kimligi(m)] = m
+    yaklasan = [m for m in guncel if not m["bitti"]]
+    tum = sorted(list(gecmis.values()) + yaklasan, key=lambda m: m["baslangic"])
+
+    KLASOR.mkdir(parents=True, exist_ok=True)
+    ARSIV.write_text(json.dumps(sorted(gecmis.values(), key=lambda m: m["baslangic"]),
+                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with open(ICS, "w", encoding="utf-8", newline="") as f:
+        f.write(ics_olustur(tum))
+    print("{}: {} maç ({} yaklaşan, {} biten)".format(ICS, len(tum), len(yaklasan), len(gecmis)))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

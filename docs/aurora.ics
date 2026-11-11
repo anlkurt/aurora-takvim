@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//aurora-takvim//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Aurora - CS2
+X-WR-TIMEZONE:Europe/Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:6f518397e7bfe63e@aurora-takvim
+DTSTAMP:20261111T204141Z
+DTSTART:20261102T043000Z
+DTEND:20261102T073000Z
+SUMMARY:Aurora 0-2 Team Liquid
+LOCATION:IEM Beijing 2026 - Group B
+DESCRIPTION:IEM Beijing 2026 - Group B\nBo3\nhttps://liquipedia.net/counter
+ strike/Intel_Extreme_Masters/2026/Beijing#Group_B\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
+ #Group_B
+END:VEVENT
+BEGIN:VEVENT
+UID:32dbe448a77c50e1@aurora-takvim
+DTSTAMP:20261111T204141Z
+DTSTART:20261103T020000Z
+DTEND:20261103T050000Z
+SUMMARY:Aurora 2-1 G2 Esports
+LOCATION:IEM Beijing 2026 - Group B
+DESCRIPTION:IEM Beijing 2026 - Group B\nBo3\nhttps://liquipedia.net/counter
+ strike/Intel_Extreme_Masters/2026/Beijing#Group_B\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
+ #Group_B
+END:VEVENT
+BEGIN:VEVENT
+UID:2f026879dc64ea5d@aurora-takvim
+DTSTAMP:20261111T204141Z
+DTSTART:20261104T020000Z
+DTEND:20261104T050000Z
+SUMMARY:Aurora 0-2 BetBoom Team
+LOCATION:IEM Beijing 2026 - Group B
+DESCRIPTION:IEM Beijing 2026 - Group B\nBo3\nhttps://liquipedia.net/counter
+ strike/Intel_Extreme_Masters/2026/Beijing#Group_B\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
+ #Group_B
+END:VEVENT
+END:VCALENDAR
