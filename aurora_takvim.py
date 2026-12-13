@@ -28,6 +28,8 @@ from pathlib import Path
 TAKIM = "Aurora Gaming"
 KISA_AD = "Aurora"
 API = "https://liquipedia.net/counterstrike/api.php?action=parse&page=Liquipedia:Matches&prop=text&format=json"
+# Takımın maç geçmişi: haftalık çalışmada, maçlar sayfasından düşmüş biten maçları yakalar.
+GECMIS_API = "https://liquipedia.net/counterstrike/api.php?action=parse&page=Aurora_Gaming/Matches&prop=text&format=json"
 SITE = "https://liquipedia.net"
 # Liquipedia API kuralları: kimliği belli bir User-Agent ve gzip zorunlu.
 USER_AGENT = "aurora-takvim/1.0 (https://github.com/anlkurt/aurora-takvim)"
@@ -106,6 +108,31 @@ def maclari_ayikla(sayfa):
             "turnuva": temiz(turnuva.group(2)) if turnuva else "",
             "link": SITE + html.unescape(turnuva.group(1)) if turnuva else "",
             "bitti": bitti,
+        })
+    return maclar
+
+
+def gecmis_ayikla(sayfa, alt_sinir):
+    """Takımın maç geçmişi tablosundan alt_sinir'dan sonra biten maçları çıkarır."""
+    maclar = []
+    for satir in re.findall(r'<tr class="table2&#95;&#95;row--body[^"]*">(.*?)</tr>', sayfa, re.S):
+        hucre = re.findall(r'<td[^>]*>(.*?)</td>', satir, re.S)
+        ts = re.search(r'data-timestamp="(\d+)"', satir)
+        if not ts or len(hucre) < 9 or int(ts.group(1)) < alt_sinir:
+            continue
+        skor = re.findall(r'<span[^>]*>(\d+)</span>', hucre[7])
+        rakip = re.search(r'data-sort-value="([^"]+)"', satir.split("<td", 9)[9])
+        turnuva = re.search(r'<a href="([^"]+)"[^>]*>(.*?)</a>', hucre[5], re.S)
+        if len(skor) != 2 or not rakip or not turnuva:
+            continue  # henüz oynanmamış maç
+        maclar.append({
+            "baslangic": int(ts.group(1)),
+            "rakip": html.unescape(rakip.group(1)),
+            "skor": "{}-{}".format(*skor),
+            "seri": {1: "Bo1", 2: "Bo3", 3: "Bo5"}.get(max(int(x) for x in skor), ""),
+            "turnuva": temiz(turnuva.group(2)),
+            "link": SITE + html.unescape(turnuva.group(1)),
+            "bitti": True,
         })
     return maclar
 
@@ -193,6 +220,16 @@ def main():
     for m in guncel:
         if m["bitti"]:
             gecmis[mac_kimligi(m)] = m
+
+    # Hafta içinde biten ve maçlar sayfasından düşen maçları takımın geçmişinden tamamla.
+    time.sleep(30)  # Liquipedia parse istekleri arasında 30 sn istiyor
+    bilinen = {(m["baslangic"], m["rakip"]) for m in gecmis.values()}
+    alt_sinir = int(time.time()) - 60 * 24 * 3600
+    for m in gecmis_ayikla(json.loads(getir(GECMIS_API))["parse"]["text"]["*"], alt_sinir):
+        if (m["baslangic"], m["rakip"]) not in bilinen:
+            gecmis[mac_kimligi(m)] = m
+    bitenler = {(m["baslangic"], m["rakip"]) for m in gecmis.values()}
+    guncel = [m for m in guncel if m["bitti"] or (m["baslangic"], m["rakip"]) not in bitenler]
     # Aynı maç sayfada birden çok bölümde (ör. "Upcoming" ve filtreli listeler) görünebilir.
     yaklasan = list({mac_kimligi(m): m for m in guncel if not m["bitti"]}.values())
     tum = sorted(list(gecmis.values()) + yaklasan, key=lambda m: m["baslangic"])
