@@ -20,6 +20,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -37,17 +38,30 @@ ICS = KLASOR / "aurora.ics"
 ARSIV = KLASOR / "aurora.json"
 
 
-def getir(url, deneme=3):
+def getir(url, deneme=4):
     for i in range(deneme):
+        bekle = 60 * 2 ** i  # Liquipedia parse isteklerinde en az 30 sn aralık istiyor
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 veri = r.read()
                 return gzip.decompress(veri) if r.headers.get("Content-Encoding") == "gzip" else veri
+        except urllib.error.HTTPError as e:
+            govde = e.read()
+            if e.headers.get("Content-Encoding") == "gzip":
+                govde = gzip.decompress(govde)
+            print("HTTP {} (Retry-After: {}): {}".format(
+                e.code, e.headers.get("Retry-After"), temiz(govde.decode("utf-8", "replace"))[:300]),
+                file=sys.stderr)
+            if e.headers.get("Retry-After", "").isdigit():
+                bekle = min(int(e.headers["Retry-After"]), 300)
+            hata = e
         except Exception as e:
-            if i == deneme - 1:
-                raise RuntimeError("{} alınamadı: {}".format(url, e))
-            time.sleep(30)  # Liquipedia parse isteklerinde 30 sn aralık istiyor
+            hata = e
+        if i == deneme - 1:
+            raise RuntimeError("{} alınamadı: {}".format(url, hata))
+        print("{} sn sonra tekrar denenecek".format(bekle), file=sys.stderr)
+        time.sleep(bekle)
 
 
 def temiz(metin):
