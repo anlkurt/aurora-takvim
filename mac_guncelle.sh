@@ -1,7 +1,7 @@
 #!/bin/bash
 # Takvimi Mac'te üretir ve değişiklik varsa GitHub'a gönderir.
 # Liquipedia GitHub Actions sunucularının IP'sini engellediği için güncelleme Mac'te yapılır.
-# launchd her saat çalıştırır: ~/Library/LaunchAgents/com.anlkurt.aurora-takvim.plist
+# launchd her Cumartesi 10:00’da çalıştırır: ~/Library/LaunchAgents/com.anlkurt.aurora-takvim.plist
 set -euo pipefail
 export PATH=/usr/bin:/bin
 
