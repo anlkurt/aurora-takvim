@@ -25,5 +25,23 @@
   "turnuva": "IEM Beijing 2026 - Group B",
   "link": "https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing#Group_B",
   "bitti": true
+ },
+ {
+  "baslangic": 1796467800,
+  "rakip": "Team Falcons",
+  "skor": "2-1",
+  "seri": "Bo3",
+  "turnuva": "PGL Major Singapore 2026",
+  "link": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_4",
+  "bitti": true
+ },
+ {
+  "baslangic": 1796551200,
+  "rakip": "Natus Vincere",
+  "skor": "0-2",
+  "seri": "Bo3",
+  "turnuva": "PGL Major Singapore 2026",
+  "link": "https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_5",
+  "bitti": true
  }
 ]
