@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:6f518397e7bfe63e@aurora-takvim
-DTSTAMP:20261213T212420Z
+DTSTAMP:20261213T221814Z
 DTSTART:20261102T043000Z
 DTEND:20261102T073000Z
 SUMMARY:Aurora 0-2 Team Liquid
@@ -22,7 +22,7 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
 END:VEVENT
 BEGIN:VEVENT
 UID:32dbe448a77c50e1@aurora-takvim
-DTSTAMP:20261213T212420Z
+DTSTAMP:20261213T221814Z
 DTSTART:20261103T020000Z
 DTEND:20261103T050000Z
 SUMMARY:Aurora 2-1 G2 Esports
@@ -35,7 +35,7 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
 END:VEVENT
 BEGIN:VEVENT
 UID:2f026879dc64ea5d@aurora-takvim
-DTSTAMP:20261213T212420Z
+DTSTAMP:20261213T221814Z
 DTSTART:20261104T020000Z
 DTEND:20261104T050000Z
 SUMMARY:Aurora 0-2 BetBoom Team
@@ -47,8 +47,44 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
  #Group_B
 END:VEVENT
 BEGIN:VEVENT
+UID:429bc8e1b5da1e83@aurora-takvim
+DTSTAMP:20261213T221814Z
+DTSTART:20261202T114000Z
+DTEND:20261202T144000Z
+SUMMARY:Aurora 0-2 1w Team
+LOCATION:PGL Major Singapore 2026 - Round 1
+DESCRIPTION:PGL Major Singapore 2026 - Round 1\nBo3\nhttps://liquipedia.net
+ /counterstrike/PGL/2026/Singapore/Stage_3#Round_1\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_1
+END:VEVENT
+BEGIN:VEVENT
+UID:d9177818af6c794b@aurora-takvim
+DTSTAMP:20261213T221814Z
+DTSTART:20261203T133500Z
+DTEND:20261203T163500Z
+SUMMARY:Aurora 1-2 Ninjas in Pyjamas
+LOCATION:PGL Major Singapore 2026 - Round 2
+DESCRIPTION:PGL Major Singapore 2026 - Round 2\nBo3\nhttps://liquipedia.net
+ /counterstrike/PGL/2026/Singapore/Stage_3#Round_2\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_2
+END:VEVENT
+BEGIN:VEVENT
+UID:45b1924168b54125@aurora-takvim
+DTSTAMP:20261213T221814Z
+DTSTART:20261204T130000Z
+DTEND:20261204T160000Z
+SUMMARY:Aurora 2-0 100 Thieves
+LOCATION:PGL Major Singapore 2026 - Round 3
+DESCRIPTION:PGL Major Singapore 2026 - Round 3\nBo3\nhttps://liquipedia.net
+ /counterstrike/PGL/2026/Singapore/Stage_3#Round_3\nKaynak: Liquipedia (CC-
+ BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_3
+END:VEVENT
+BEGIN:VEVENT
 UID:39ba727f204ae63e@aurora-takvim
-DTSTAMP:20261213T212420Z
+DTSTAMP:20261213T221814Z
 DTSTART:20261205T105000Z
 DTEND:20261205T135000Z
 SUMMARY:Aurora 2-1 Team Falcons
@@ -59,7 +95,7 @@ URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_4
 END:VEVENT
 BEGIN:VEVENT
 UID:f32fbc08e8c06675@aurora-takvim
-DTSTAMP:20261213T212420Z
+DTSTAMP:20261213T221814Z
 DTSTART:20261206T100000Z
 DTEND:20261206T130000Z
 SUMMARY:Aurora 0-2 Natus Vincere
