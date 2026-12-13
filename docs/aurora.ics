@@ -8,8 +8,115 @@ X-WR-TIMEZONE:Europe/Istanbul
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
+UID:d66bd6194eb845ec@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261015T083000Z
+DTEND:20261015T113000Z
+SUMMARY:Aurora 2-0 Ninjas in Pyjamas
+LOCATION:Thunderpick World Champ. '26 - Group A
+DESCRIPTION:Thunderpick World Champ. '26 - Group A\nBo3\nhttps://liquipedia
+ .net/counterstrike/Thunderpick/World_Championship/2026#Group_A\nKaynak: Li
+ quipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/Thunderpick/World_Championship/202
+ 6#Group_A
+END:VEVENT
+BEGIN:VEVENT
+UID:e453487d5c691a3b@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261016T140000Z
+DTEND:20261016T170000Z
+SUMMARY:Aurora 2-0 9z Team
+LOCATION:Thunderpick World Champ. '26 - Group A
+DESCRIPTION:Thunderpick World Champ. '26 - Group A\nBo3\nhttps://liquipedia
+ .net/counterstrike/Thunderpick/World_Championship/2026#Group_A\nKaynak: Li
+ quipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/Thunderpick/World_Championship/202
+ 6#Group_A
+END:VEVENT
+BEGIN:VEVENT
+UID:42f298004bbce119@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261017T140000Z
+DTEND:20261017T170000Z
+SUMMARY:Aurora 0-2 FURIA
+LOCATION:Thunderpick World Champ. '26 - Playoffs
+DESCRIPTION:Thunderpick World Champ. '26 - Playoffs\nBo3\nhttps://liquipedi
+ a.net/counterstrike/Thunderpick/World_Championship/2026#Playoffs\nKaynak: 
+ Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/Thunderpick/World_Championship/202
+ 6#Playoffs
+END:VEVENT
+BEGIN:VEVENT
+UID:e7b0db1dd79f955f@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261018T113000Z
+DTEND:20261018T143000Z
+SUMMARY:Aurora 2-1 Team Falcons
+LOCATION:Thunderpick World Champ. '26 - Playoffs
+DESCRIPTION:Thunderpick World Champ. '26 - Playoffs\nBo3\nhttps://liquipedi
+ a.net/counterstrike/Thunderpick/World_Championship/2026#Playoffs\nKaynak: 
+ Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/Thunderpick/World_Championship/202
+ 6#Playoffs
+END:VEVENT
+BEGIN:VEVENT
+UID:c8ae69c2f4cfcda2@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261024T070000Z
+DTEND:20261024T100000Z
+SUMMARY:Aurora 1-2 The MongolZ
+LOCATION:PGL Masters Bucharest 2026 - Round 1
+DESCRIPTION:PGL Masters Bucharest 2026 - Round 1\nBo3\nhttps://liquipedia.n
+ et/counterstrike/PGL/2026/Masters#Round_1\nKaynak: Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Masters#Round_1
+END:VEVENT
+BEGIN:VEVENT
+UID:4cba12887ca5a055@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261025T130000Z
+DTEND:20261025T160000Z
+SUMMARY:Aurora 2-0 G2 Esports
+LOCATION:PGL Masters Bucharest 2026 - Round 2
+DESCRIPTION:PGL Masters Bucharest 2026 - Round 2\nBo3\nhttps://liquipedia.n
+ et/counterstrike/PGL/2026/Masters#Round_2\nKaynak: Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Masters#Round_2
+END:VEVENT
+BEGIN:VEVENT
+UID:d50791a599eda7e3@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261026T080000Z
+DTEND:20261026T110000Z
+SUMMARY:Aurora 2-0 Nemiga Gaming
+LOCATION:PGL Masters Bucharest 2026 - Round 3
+DESCRIPTION:PGL Masters Bucharest 2026 - Round 3\nBo3\nhttps://liquipedia.n
+ et/counterstrike/PGL/2026/Masters#Round_3\nKaynak: Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Masters#Round_3
+END:VEVENT
+BEGIN:VEVENT
+UID:d86cd28ee04614ea@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261027T110000Z
+DTEND:20261027T140000Z
+SUMMARY:Aurora 2-1 Team Liquid
+LOCATION:PGL Masters Bucharest 2026 - Round 4
+DESCRIPTION:PGL Masters Bucharest 2026 - Round 4\nBo3\nhttps://liquipedia.n
+ et/counterstrike/PGL/2026/Masters#Round_4\nKaynak: Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Masters#Round_4
+END:VEVENT
+BEGIN:VEVENT
+UID:bcbfe9ec72a90396@aurora-takvim
+DTSTAMP:20261213T221948Z
+DTSTART:20261029T132500Z
+DTEND:20261029T162500Z
+SUMMARY:Aurora 0-2 MOUZ
+LOCATION:PGL Masters Bucharest 2026 - Playoffs
+DESCRIPTION:PGL Masters Bucharest 2026 - Playoffs\nBo3\nhttps://liquipedia.
+ net/counterstrike/PGL/2026/Masters#Playoffs\nKaynak: Liquipedia (CC-BY-SA)
+URL:https://liquipedia.net/counterstrike/PGL/2026/Masters#Playoffs
+END:VEVENT
+BEGIN:VEVENT
 UID:6f518397e7bfe63e@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261102T043000Z
 DTEND:20261102T073000Z
 SUMMARY:Aurora 0-2 Team Liquid
@@ -22,7 +129,7 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
 END:VEVENT
 BEGIN:VEVENT
 UID:32dbe448a77c50e1@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261103T020000Z
 DTEND:20261103T050000Z
 SUMMARY:Aurora 2-1 G2 Esports
@@ -35,7 +142,7 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
 END:VEVENT
 BEGIN:VEVENT
 UID:2f026879dc64ea5d@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261104T020000Z
 DTEND:20261104T050000Z
 SUMMARY:Aurora 0-2 BetBoom Team
@@ -48,7 +155,7 @@ URL:https://liquipedia.net/counterstrike/Intel_Extreme_Masters/2026/Beijing
 END:VEVENT
 BEGIN:VEVENT
 UID:429bc8e1b5da1e83@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261202T114000Z
 DTEND:20261202T144000Z
 SUMMARY:Aurora 0-2 1w Team
@@ -60,7 +167,7 @@ URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_1
 END:VEVENT
 BEGIN:VEVENT
 UID:d9177818af6c794b@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261203T133500Z
 DTEND:20261203T163500Z
 SUMMARY:Aurora 1-2 Ninjas in Pyjamas
@@ -72,7 +179,7 @@ URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_2
 END:VEVENT
 BEGIN:VEVENT
 UID:45b1924168b54125@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261204T130000Z
 DTEND:20261204T160000Z
 SUMMARY:Aurora 2-0 100 Thieves
@@ -84,7 +191,7 @@ URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_3
 END:VEVENT
 BEGIN:VEVENT
 UID:39ba727f204ae63e@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261205T105000Z
 DTEND:20261205T135000Z
 SUMMARY:Aurora 2-1 Team Falcons
@@ -95,7 +202,7 @@ URL:https://liquipedia.net/counterstrike/PGL/2026/Singapore/Stage_3#Round_4
 END:VEVENT
 BEGIN:VEVENT
 UID:f32fbc08e8c06675@aurora-takvim
-DTSTAMP:20261213T221814Z
+DTSTAMP:20261213T221948Z
 DTSTART:20261206T100000Z
 DTEND:20261206T130000Z
 SUMMARY:Aurora 0-2 Natus Vincere
