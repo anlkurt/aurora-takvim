@@ -69,32 +69,33 @@ def temiz(metin):
 
 
 def rakip_adi(blok):
-    """Bir rakip bloğundan takım adını çıkarır (TBD / 'Group A 1st Place' gibi yer tutucular dahil)."""
-    m = re.search(r'<span class="name"[^>]*>(.*?)</span>', blok, re.S)
-    kisa = temiz(m.group(1)) if m else temiz(blok)
-    m = re.search(r'<a href="[^"]*" title="([^"]+)"', blok)
-    return (html.unescape(m.group(1)) if m else kisa) or "TBD"
+    """Bir rakip bloğundan takımın tam adını çıkarır (TBD gibi yer tutucular dahil)."""
+    m = re.search(r'<div class="team-name">(.*?)</div>', blok, re.S)
+    if not m:
+        m = re.search(r'<span class="name[^"]*"[^>]*>(.*?)</span>', blok, re.S)
+    return (temiz(m.group(1)) if m else "") or "TBD"
 
 
 def maclari_ayikla(sayfa):
-    bloklar = re.split(r'(?=<div class="match-info">)', sayfa)[1:]
+    # Her maç bir "match-ticker-card" kartıdır (Liquipedia Aralık 2026'da yapıyı değiştirdi).
+    bloklar = re.split(r'(?=<div class="match-ticker-card" )', sayfa)[1:]
     if not bloklar:
         raise RuntimeError("Liquipedia sayfasında hiç maç bulunamadı; sayfa yapısı değişmiş olabilir")
     maclar = []
     for b in bloklar:
-        rakipler = re.split(r'<div class="match-info-header-opponent', b)[1:3]
+        rakipler = re.split(r'<div class="match-ticker-card&#95;&#95;opponent(?: winner)?">', b)[1:3]
         if len(rakipler) != 2:
             continue
-        rakipler[1] = rakipler[1].split('<div class="match-info-tournament')[0]
         adlar = [rakip_adi(r) for r in rakipler]
         if TAKIM not in adlar:
             continue
-        ts = re.search(r'data-timestamp="(\d+)"', b)
+        ts = re.search(r'data-match-timestamp="(\d+)"', b)
         if not ts:
             continue
-        skorlar = re.findall(r'scoreholder-score(?: [^"]*)?">([^<]*)<', b)
-        seri = re.search(r'scoreholder-lower">\((Bo\d)\)', b)
-        turnuva = re.search(r'match-info-tournament-name.*?<a href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+        skorlar = [temiz(r.group(1)) for r in re.finditer(r'opponent-score">(.*?)</div>', b, re.S)]
+        baslik = re.search(r'&#95;&#95;header">.*?</span></span><div>(.*?)</div>', b, re.S)
+        seri = re.search(r"\b(Bo\d)\b", temiz(baslik.group(1))) if baslik else None
+        turnuva = re.search(r'match-ticker-card-tournament-name"><a href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
         biz = adlar.index(TAKIM)
         bitti = 'data-finished="finished"' in b
         maclar.append({
@@ -192,7 +193,8 @@ def main():
     for m in guncel:
         if m["bitti"]:
             gecmis[mac_kimligi(m)] = m
-    yaklasan = [m for m in guncel if not m["bitti"]]
+    # Aynı maç sayfada birden çok bölümde (ör. "Upcoming" ve filtreli listeler) görünebilir.
+    yaklasan = list({mac_kimligi(m): m for m in guncel if not m["bitti"]}.values())
     tum = sorted(list(gecmis.values()) + yaklasan, key=lambda m: m["baslangic"])
 
     KLASOR.mkdir(parents=True, exist_ok=True)
